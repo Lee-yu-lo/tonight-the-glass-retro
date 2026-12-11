@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#07080a">
+<meta name="theme-color" content="#0a0705">
 <title>今晚玻璃还在，但信任碎了</title>
 <meta name="description" content="一间夜里的展厅，四个人，一块 5.4 厘米的玻璃。走进去，做一次关于信任的调查。">
 <meta property="og:type" content="website">
@@ -21,10 +21,10 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2307080a'/%3E%3Crect x='9' y='6' width='14' height='20' fill='none' stroke='%23c9a25e' stroke-width='2'/%3E%3Cpath d='M9 20 L23 12' stroke='%23c9a25e' stroke-width='1.4' opacity='.7'/%3E%3C/svg%3E">
 <style>
 :root{
-  --bg:#07080a;
-  --bg2:#0d1014;
-  --panel:rgba(19,23,29,.72);
-  --panel2:rgba(26,31,38,.86);
+  --bg:#0a0705;
+  --bg2:#130e09;
+  --panel:rgba(30,23,15,.74);
+  --panel2:rgba(40,30,20,.88);
   --ink:#e7e2d7;
   --ink2:#a6a094;
   --dim:#6d695f;
@@ -83,8 +83,8 @@ html.plates-baked{
 html,body{margin:0;padding:0;height:100%;overscroll-behavior:none}
 body{
   background:
-    radial-gradient(900px 520px at 50% -8%, #171c24 0%, rgba(23,28,36,0) 62%),
-    radial-gradient(600px 400px at 88% 108%, #12161d 0%, rgba(18,22,29,0) 60%),
+    radial-gradient(900px 520px at 50% -8%, #1d1810 0%, rgba(29,24,16,0) 62%),
+    radial-gradient(600px 400px at 88% 108%, #171209 0%, rgba(23,18,9,0) 60%),
     var(--bg);
   color:var(--ink);
   font-family:var(--serif);
@@ -146,8 +146,8 @@ body{
   transform:translate3d(calc(var(--px,0px) * .72), calc(var(--py,0px) * .72), -110px)
             scale(1.122);
 }
-#st-tint.warm{opacity:.5;
-  background:radial-gradient(75% 62% at 50% 46%,rgba(214,163,86,.42),rgba(160,110,44,.16) 52%,transparent 78%)}
+#st-tint.warm{opacity:.54;
+  background:radial-gradient(75% 62% at 50% 46%,rgba(230,172,82,.46),rgba(174,116,40,.18) 52%,transparent 78%)}
 #st-tint.cold{opacity:.52;
   background:radial-gradient(75% 62% at 50% 46%,rgba(126,176,214,.40),rgba(70,110,150,.16) 52%,transparent 78%)}
 #st-tint.silent{opacity:0}
@@ -157,8 +157,8 @@ body{
 #st-vig{
   position:absolute;inset:0;
   background:
-    radial-gradient(120% 92% at 50% 42%,transparent 26%,rgba(5,6,8,.62) 72%,rgba(5,6,8,.93) 100%),
-    linear-gradient(180deg,rgba(5,6,8,.86) 0%,rgba(5,6,8,.30) 22%,rgba(5,6,8,.40) 52%,rgba(5,6,8,.90) 88%);
+    radial-gradient(120% 92% at 50% 42%,transparent 26%,rgba(8,5,3,.62) 72%,rgba(8,5,3,.93) 100%),
+    linear-gradient(180deg,rgba(8,5,3,.86) 0%,rgba(8,5,3,.30) 22%,rgba(8,5,3,.40) 52%,rgba(8,5,3,.90) 88%);
   /* ── 3D 纵深：镜头暗角，贴近镜头（Z=+50px）。
        【故意不补偿透视放大】—— 自然放大 1.059 倍，正好盖住 rotateY/rotateX 时
        画面边缘的内缩缝隙。若补偿回 1.0，旋转会在四边露出未压暗的亮边。 ── */
@@ -700,7 +700,7 @@ body.lightsout #foot{opacity:0;transition:opacity .4s ease}
   transition:opacity var(--stage-dur,1200ms) ease;
 }
 #st-dim{
-  position:absolute;inset:0;pointer-events:none;background:#030407;
+  position:absolute;inset:0;pointer-events:none;background:#060402;
   opacity:var(--stage-dim,0);
   /* 纵深层 3：房间介质，比光更近。Z=-70px → 透视缩放 0.928，补偿 scale 1.078 */
   transform:translate3d(calc(var(--px,0px) * 1.15), calc(var(--py,0px) * 1.15), -70px)
@@ -709,7 +709,7 @@ body.lightsout #foot{opacity:0;transition:opacity .4s ease}
 #st-fx{
   position:absolute;inset:0;pointer-events:none;
   background:radial-gradient(120% 92% at 50% 40%,
-    rgba(92,106,126,.34) 0%, rgba(70,84,102,.18) 52%, rgba(38,46,58,.06) 100%);
+    rgba(128,100,62,.34) 0%, rgba(98,76,46,.18) 52%, rgba(54,40,24,.06) 100%);
   opacity:var(--stage-hue,0);
   /* 纵深层 4：蒙纱 / 眩光 / 颗粒。Z=-30px → 透视缩放 0.968，补偿 scale 1.033 */
   transform:translate3d(calc(var(--px,0px) * 1.35), calc(var(--py,0px) * 1.35), -30px)
@@ -718,7 +718,7 @@ body.lightsout #foot{opacity:0;transition:opacity .4s ease}
 #st-fx::before{                        /* ① 蒙纱 / 眩光：替代「对比下降 + 边缘发虚」 */
   content:"";position:absolute;inset:0;
   background:radial-gradient(78% 58% at 50% 38%,
-    rgba(206,216,230,.22) 0%, rgba(180,196,214,.11) 46%, transparent 76%);
+    rgba(244,222,178,.24) 0%, rgba(222,196,148,.12) 46%, transparent 76%);
   opacity:var(--stage-bloom,0);
 }
 #st-fx::after{                         /* ③ 材质颗粒：SVG feTurbulence，不是位图 */
@@ -731,14 +731,14 @@ body.lightsout #foot{opacity:0;transition:opacity .4s ease}
   position:absolute;left:0;right:0;top:4%;height:54%;
   pointer-events:none;display:none;
   background-image:
-    radial-gradient(circle at 18% 22%, rgba(226,232,240,.85) 0 1.2px, transparent 1.6px),
-    radial-gradient(circle at 47% 12%, rgba(226,232,240,.62) 0 1px,   transparent 1.5px),
-    radial-gradient(circle at 63% 61%, rgba(226,232,240,.70) 0 1.1px, transparent 1.6px),
-    radial-gradient(circle at 31% 74%, rgba(226,232,240,.55) 0 1px,   transparent 1.5px),
-    radial-gradient(circle at 82% 38%, rgba(226,232,240,.66) 0 1.2px, transparent 1.7px),
-    radial-gradient(circle at 71% 88%, rgba(226,232,240,.50) 0 1px,   transparent 1.4px),
-    radial-gradient(circle at  8% 55%, rgba(226,232,240,.44) 0 1px,   transparent 1.4px),
-    radial-gradient(circle at 55% 44%, rgba(226,232,240,.40) 0 .9px,  transparent 1.3px);
+    radial-gradient(circle at 18% 22%, rgba(240,216,168,.85) 0 1.2px, transparent 1.6px),
+    radial-gradient(circle at 47% 12%, rgba(240,216,168,.62) 0 1px,   transparent 1.5px),
+    radial-gradient(circle at 63% 61%, rgba(240,216,168,.70) 0 1.1px, transparent 1.6px),
+    radial-gradient(circle at 31% 74%, rgba(240,216,168,.55) 0 1px,   transparent 1.5px),
+    radial-gradient(circle at 82% 38%, rgba(240,216,168,.66) 0 1.2px, transparent 1.7px),
+    radial-gradient(circle at 71% 88%, rgba(240,216,168,.50) 0 1px,   transparent 1.4px),
+    radial-gradient(circle at  8% 55%, rgba(240,216,168,.44) 0 1px,   transparent 1.4px),
+    radial-gradient(circle at 55% 44%, rgba(240,216,168,.40) 0 .9px,  transparent 1.3px);
   animation:vfx-dust 42s ease-in-out infinite;
   will-change:transform;               /* 全方案唯一允许的常驻 will-change，且受门控 */
   /* 纵深层 5（最前景）：浮尘离镜头最近，位移最大 —— 这是纵深最强的一层。
@@ -860,11 +860,11 @@ html.walking #st-dust,html.walking #st-vig,html.walking .vfx-cctv *{animation-pl
 .vfx-cctv .dead{
   position:absolute;left:68%;top:52%;width:32%;height:48%;
   background:repeating-linear-gradient(0deg,
-    rgba(226,232,240,.14) 0 1px, transparent 1px 2px);
+    rgba(240,216,168,.14) 0 1px, transparent 1px 2px);
   animation:vfx-snow .42s steps(1) infinite;
 }
 .vfx-cctv .scan{position:absolute;left:0;right:0;height:3px;
-  background:linear-gradient(180deg,transparent,rgba(226,232,240,.16),transparent);
+  background:linear-gradient(180deg,transparent,rgba(240,216,168,.16),transparent);
   animation:vfx-scan 2.4s linear infinite}
 @keyframes vfx-ticker{0%{opacity:.86}12%{opacity:1}25%{opacity:.92}40%{opacity:1}
                       55%{opacity:.88}70%{opacity:1}85%{opacity:.94}100%{opacity:.86}}
@@ -902,8 +902,8 @@ html.walking #st-dust,html.walking #st-vig,html.walking .vfx-cctv *{animation-pl
   position:absolute;left:50%;height:5%;pointer-events:none;opacity:0;
   transition:opacity .5s ease;
   background:
-    radial-gradient(4.5px 2.6px at 22% 50%, rgba(226,232,240,.30) 0 60%, transparent 62%),
-    radial-gradient(4.5px 2.6px at 72% 50%, rgba(226,232,240,.30) 0 60%, transparent 62%);
+    radial-gradient(4.5px 2.6px at 22% 50%, rgba(240,216,168,.30) 0 60%, transparent 62%),
+    radial-gradient(4.5px 2.6px at 72% 50%, rgba(240,216,168,.30) 0 60%, transparent 62%);
 }
 .vfx-foot.f1{top:62%;width:34%;margin-left:-17%}
 .vfx-foot.f2{top:74%;width:38%;margin-left:-19%}
@@ -1163,16 +1163,40 @@ html.fx-l5 *{transition-duration:.08s!important}
    ROAM3D 界面层 — 第一人称漫游 HUD
    只在 body.r3-on 时显示，不干扰原 2.5D 舞台
    ============================================================ */
-#r3-host{position:fixed;inset:0;z-index:6;display:none;background:#07080a}
+#r3-host{position:fixed;inset:0;z-index:6;display:none;background:#0b0805}
 body.r3-on #r3-host{display:block}
 #r3-canvas{display:block;width:100%;height:100%;touch-action:none}
+/* ── SKIN-1212 复古暖调后期层：只罩 3D 画布，不碰模型/动画/叙事。
+   与 #st-* 同一纪律：静态层、只被 opacity 驱动、无 per-frame 开销。 ── */
+#r3-grade{position:absolute;inset:0;pointer-events:none;z-index:1;
+  background:
+    radial-gradient(120% 94% at 50% 42%,transparent 30%,rgba(10,6,3,.34) 74%,rgba(8,5,2,.62) 100%),
+    radial-gradient(90% 60% at 50% 0%,rgba(240,206,140,.10) 0%,rgba(240,206,140,0) 55%),
+    linear-gradient(180deg,rgba(30,20,10,.10) 0%,rgba(30,20,10,0) 30%,rgba(20,12,6,.12) 100%);
+}
+#r3-grade::before{ /* 琥珀洗色：参考片的暖钨丝灯氛围 */
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(110% 80% at 50% 44%,rgba(212,164,92,.10) 0%,rgba(160,112,52,.05) 55%,transparent 82%);
+}
+#r3-grade::after{ /* 胶片颗粒：与 #st-fx::after 同一个 feTurbulence */
+  content:"";position:absolute;inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23g)' opacity='.5'/%3E%3C/svg%3E");
+  background-size:120px 120px;background-repeat:repeat;opacity:.05;
+}
+html.lowfx #r3-grade::after,html.fx-l2 #r3-grade::after{display:none}
+/* 版本戳：一眼判定新旧（历史教训：CDN 缓存会让用户看不到更新） */
+#skin-tag{
+  position:fixed;right:12px;bottom:10px;z-index:60;pointer-events:none;
+  font-family:var(--sans);font-size:9px;letter-spacing:.18em;
+  color:rgba(201,162,94,.55);text-transform:uppercase;
+}
 
 /* 顶部：房间名 + 操作提示 */
 #r3-bar{
   position:fixed;top:60px;left:50%;transform:translateX(-50%);
   z-index:12;display:none;align-items:center;gap:12px;
   padding:7px 15px;border-radius:20px;
-  background:rgba(10,12,15,.72);border:1px solid rgba(201,162,94,.22);
+  background:rgba(17,13,8,.74);border:1px solid rgba(201,162,94,.22);
   -webkit-backdrop-filter:blur(9px);backdrop-filter:blur(9px);
   color:var(--gold);font-family:var(--serif);font-size:13px;letter-spacing:.09em;
   white-space:nowrap;pointer-events:none;
@@ -1231,9 +1255,10 @@ body.r3-on #rc{ display:none!important }
   position:fixed;left:0;right:0;bottom:0;z-index:11;
   display:none;pointer-events:none;
   padding:12vh 26px 26px;
-  background:linear-gradient(180deg,transparent 0%,rgba(5,6,8,.62) 45%,rgba(5,6,8,.88) 100%);
-  font-family:var(--serif);color:var(--ink);
-  font-size:15.5px;line-height:2.0;letter-spacing:.02em;
+  background:linear-gradient(180deg,transparent 0%,rgba(8,5,3,.62) 45%,rgba(8,5,3,.88) 100%);
+  font-family:var(--serif);color:#f4efe4;
+  font-size:17px;line-height:2.0;letter-spacing:.035em;
+  font-weight:700;
   max-height:46vh;overflow:hidden;
 }
 body.r3-on #r3-sub{display:block}
@@ -1241,7 +1266,9 @@ body.r3-on #r3-sub{display:block}
   margin:0 0 10px;max-width:760px;margin-left:auto;margin-right:auto;
   opacity:0;transform:translateY(6px);
   animation:r3line .8s both cubic-bezier(.2,.7,.3,1);
-  text-shadow:0 1px 8px rgba(0,0,0,.9);
+  text-shadow:0 1px 2px rgba(0,0,0,.96),1px 0 2px rgba(0,0,0,.88),
+              -1px 0 2px rgba(0,0,0,.88),0 -1px 2px rgba(0,0,0,.88),
+              0 3px 10px rgba(0,0,0,.85);
 }
 #r3-sub p.gap{height:6px;margin:0}
 #r3-sub p.note{color:var(--gold);font-size:13.5px;letter-spacing:.06em}
@@ -1257,7 +1284,7 @@ body.r3-on #r3-lights{display:flex}
 #r3-lights button{
   width:58px;height:58px;border-radius:50%;
   font-family:var(--serif);font-size:15px;letter-spacing:.06em;
-  border:1px solid rgba(201,162,94,.4);background:rgba(10,12,15,.72);
+  border:1px solid rgba(201,162,94,.4);background:rgba(17,13,8,.74);
   color:var(--ink2);cursor:pointer;
   -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
   transition:all .22s;
@@ -1273,7 +1300,7 @@ body.r3-on #r3-lights{display:flex}
   position:fixed;top:50%;left:50%;transform:translate(-50%,38px);
   z-index:12;display:none;pointer-events:none;
   padding:7px 16px;border-radius:16px;
-  background:rgba(10,12,15,.78);border:1px solid rgba(201,162,94,.3);
+  background:rgba(17,13,8,.78);border:1px solid rgba(201,162,94,.3);
   color:var(--gold);font-family:var(--serif);font-size:12.5px;letter-spacing:.08em;
   white-space:nowrap;
 }
@@ -1294,15 +1321,16 @@ body.r3-on #foot{display:none!important}  /* 「进度自动保存」在空间�
 #sn-sub,#sn-line{
   position:fixed;left:0;right:0;bottom:0;box-sizing:border-box;
   padding:11vh 26px 26px;max-height:46vh;overflow:hidden;
-  background:linear-gradient(180deg,transparent 0%,rgba(5,6,8,.62) 45%,rgba(5,6,8,.88) 100%);
-  font-family:var(--serif);color:var(--ink);
-  font-size:15.5px;line-height:2.0;letter-spacing:.02em;
+  background:linear-gradient(180deg,transparent 0%,rgba(8,5,3,.62) 45%,rgba(8,5,3,.88) 100%);
+  font-family:var(--serif);color:#f4efe4;
+  font-size:17px;line-height:2.0;letter-spacing:.035em;
+  font-weight:700;
 }
 #sn-sub{display:none}
 #sn-sub.on{display:block}
 #sn-line{opacity:0;transition:opacity .45s ease}
 #sn-line.on{opacity:1}
-#sn-sub p,#sn-who,#sn-text{max-width:760px;margin-left:auto;margin-right:auto;text-shadow:0 1px 8px rgba(0,0,0,.9)}
+#sn-sub p,#sn-who,#sn-text{max-width:760px;margin-left:auto;margin-right:auto;text-shadow:0 1px 2px rgba(0,0,0,.96),1px 0 2px rgba(0,0,0,.88),-1px 0 2px rgba(0,0,0,.88),0 -1px 2px rgba(0,0,0,.88),0 3px 10px rgba(0,0,0,.85)}
 #sn-sub p{margin-top:0;margin-bottom:10px;opacity:0;transform:translateY(6px);animation:r3line .8s both cubic-bezier(.2,.7,.3,1)}
 #sn-sub p.note{color:var(--gold);font-size:13.5px;letter-spacing:.06em}
 #sn-who{margin-bottom:6px;color:var(--gold);font-family:var(--sans);font-size:12px;letter-spacing:.3em}
@@ -1315,7 +1343,7 @@ body.r3-on #foot{display:none!important}  /* 「进度自动保存」在空间�
 #sn-lights.on{display:flex}
 .sn-light{
   min-width:58px;min-height:58px;padding:8px 13px;border-radius:29px;cursor:pointer;text-align:center;
-  border:1px solid rgba(201,162,94,.4);background:rgba(10,12,15,.72);color:var(--ink2);
+  border:1px solid rgba(201,162,94,.4);background:rgba(17,13,8,.74);color:var(--ink2);
   font-family:var(--serif);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transition:all .22s;
 }
 .sn-light b{display:block;font-size:15px;letter-spacing:.06em;font-weight:600}
@@ -1332,7 +1360,7 @@ body.r3-on #foot{display:none!important}  /* 「进度自动保存」在空间�
   position:fixed;left:50%;bottom:31%;transform:translate(-50%,38px);z-index:12;
   display:none;pointer-events:none;white-space:nowrap;
   padding:7px 16px;border-radius:16px;
-  background:rgba(10,12,15,.78);border:1px solid rgba(201,162,94,.3);
+  background:rgba(17,13,8,.78);border:1px solid rgba(201,162,94,.3);
   color:var(--gold);font-family:var(--serif);font-size:12.5px;letter-spacing:.08em;
 }
 #sn-prompt:not(:empty){display:block;animation:r3cue .3s both}
@@ -1724,6 +1752,7 @@ html.fx-l5 #sn-sub p,html.fx-l5 #sn-text,html.fx-l5 #sn-prompt{animation:none;op
 
 <!-- ===== ROAM3D 宿主层 ===== -->
 <div id="r3-host"></div>
+<div id="skin-tag" aria-hidden="true">SKIN · 1212 · 暖调復古</div>
 <div id="r3-bar"><span id="r3-room">画厅 · 玻璃</span><span class="sep">|</span><span class="hint">走近谁听见谁 · 站定等沉默 · 换光问话</span></div>
 <div id="r3-stick"><div id="r3-nub"></div></div>
 <div id="r3-movehint"><span class="mh-desk">WASD 行走<br>拖动环视<br>点击光点查看</span><span class="mh-touch">左下摇杆行走<br>拖动环视<br>点光点查看</span></div>
@@ -8305,8 +8334,17 @@ function loadModel(cb){
       // 模型带 PBR 材质：稍微提高环境反射，让石材/金属有层次
       R.model.traverse(function(o){
         if(o.isMesh && o.material){
-          o.material.envMapIntensity = 0.5;
+          o.material.envMapIntensity = 0.75;
           o.castShadow = false; o.receiveShadow = false;
+          /* SKIN-1212：贴图色彩空间校正 + 各向异性过滤——
+             木地板/墙面的木纹与织纹像参考片一样清晰锐利，不糊 */
+          try{
+            if(o.material.map && !o.material.map.__skinFix){
+              o.material.map.encoding=THREE.sRGBEncoding;
+              o.material.map.anisotropy=R.renderer.capabilities.getMaxAnisotropy();
+              o.material.map.__skinFix=1;
+            }
+          }catch(e){}
           /* 蒙娜丽莎画心：贴卢浮宫 C2RMF 官方扫描件（内联公有领域素材）。
              建模时画布是纯色占位，这里在运行时补上真实贴图，不引入外部请求。 */
           if(o.name && o.name.indexOf('mona_canvas')>=0){
@@ -8332,14 +8370,15 @@ function loadModel(cb){
 
 function buildScene(){
   R.scene=new THREE.Scene();
-  R.scene.background=new THREE.Color(0x07080a);
-  R.scene.fog=new THREE.FogExp2(0x07080a,0.024);
+  R.scene.background=new THREE.Color(0x0b0805);
+  R.scene.fog=new THREE.FogExp2(0x0b0805,0.021);
   // 夜展厅灯光：环境弱光 + 每房间暖射灯（随阶段联动）
-  var amb=new THREE.AmbientLight(0x4a5464,0.72); R.scene.add(amb); R.lights={amb:amb};
-  var hemi=new THREE.HemisphereLight(0x7c8ca6,0x1a1410,0.46); R.scene.add(hemi); R.lights.hemi=hemi;
+  // SKIN-1212：参考片同款暖调——乌木环境光 + 钨丝灯色温，替代原冷蓝灰
+  var amb=new THREE.AmbientLight(0x6b5a48,0.68); R.scene.add(amb); R.lights={amb:amb};
+  var hemi=new THREE.HemisphereLight(0x9a8568,0x2a1c10,0.5); R.scene.add(hemi); R.lights.hemi=hemi;
   Object.keys(ROOMS).forEach(function(k){
     var info=ROOMS[k];
-    var s=new THREE.SpotLight(0xffd2a4,2.6,16,Math.PI/3.2,.65,1.0);
+    var s=new THREE.SpotLight(0xffc07d,3.3,16,Math.PI/3.1,.72,1.0);
     s.position.set(info.x,3.2,info.z);
     s.target.position.set(info.x,0,info.z);
     R.scene.add(s); R.scene.add(s.target); R.lights[k]=s;
@@ -8382,12 +8421,12 @@ function applyStageLight(){
            document.getElementById('stage').classList.contains('blackout');
   Object.keys(ROOMS).forEach(function(k){
     var s=R.lights[k]; if(!s) return;
-    s.intensity=dark?0.02:Math.max(0.15,(1-dim)*2.6);
-    s.color.setHex(hue>0.2?0xa8c8e8:0xffd0a0);
+    s.intensity=dark?0.02:Math.max(0.18,(1-dim)*3.0);
+    s.color.setHex(hue>0.2?0xa8c8e8:0xffc184);
   });
-  R.lights.amb.intensity=dark?0.06:0.72;
-  R.lights.hemi.intensity=dark?0.04:0.46;
-  R.scene.fog.density=dark?0.05:0.024;
+  R.lights.amb.intensity=dark?0.06:0.68;
+  R.lights.hemi.intensity=dark?0.04:0.5;
+  R.scene.fog.density=dark?0.05:0.021;
 }
 
 /* ---------- 行走 / 碰撞 ---------- */
@@ -8541,6 +8580,12 @@ function init(cb){
   var host=document.getElementById('r3-host');
   if(!host){cb&&cb(false);return;}
   host.appendChild(R.renderer.domElement);
+  /* SKIN-1212：胶片级色调映射（参考片复古暖调的关键） */
+  R.renderer.toneMapping=THREE.ACESFilmicToneMapping;
+  R.renderer.toneMappingExposure=1.12;
+  var gradeEl=document.createElement('div');
+  gradeEl.id='r3-grade';gradeEl.setAttribute('aria-hidden','true');
+  host.appendChild(gradeEl);
   R.camera=new THREE.PerspectiveCamera(68,window.innerWidth/window.innerHeight,0.05,80);
   R.raycaster=new THREE.Raycaster();
   buildScene();
