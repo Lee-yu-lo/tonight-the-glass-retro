@@ -1864,7 +1864,7 @@ html.fx-l5 #sn-sub p,html.fx-l5 #sn-text,html.fx-l5 #sn-prompt{animation:none;op
 
 <!-- ===== ROAM3D 宿主层 ===== -->
 <div id="r3-host"></div>
-<div id="skin-tag" aria-hidden="true">SKIN · 1212n · 缺口与呼吸</div>
+<div id="skin-tag" aria-hidden="true">SKIN · 1212o · 角色有光</div>
 <div id="r3-bar"><span id="r3-room">画厅 · 玻璃</span><span class="sep">|</span><span class="hint">走近谁听见谁 · 站定等沉默 · 换光问话</span></div>
 <div id="r3-stick"><div id="r3-nub"></div></div>
 <div id="r3-movehint"><span class="mh-desk">WASD 行走<br>拖动环视<br>点击光点查看</span><span class="mh-touch">左下摇杆行走<br>拖动环视<br>点光点查看</span></div>
@@ -1982,10 +1982,6 @@ function rcPush(o){ if(o){ rcQ.push(o); if(!rcHold) rcNext(); } }
 function rcDismiss(){ if(rcEl.classList.contains('on')){ clearTimeout(rcTimer); rcNext(); } }
 rcEl.addEventListener('click', rcDismiss);
 
-/* ===== SKIN-1212m：立绘光照合成器（提示词3+4+5 落地） =====
-   渲染顺序：base 立绘(三态交叉淡化) -> temp 色温层(soft-light)
-   -> contact 接触阴影(source-over 压暗) -> rim 边光(screen 随状态变色)
-   -> 浮尘空气层 + 熄灯眼神高光脉冲。只合成，不重绘立绘。 */
 /* ===== SKIN-1212m：立绘光照合成器（提示词3+4+5 落地） =====
    渲染顺序：base 立绘(三态交叉淡化) -> temp 色温层(soft-light)
    -> contact 接触阴影(source-over 压暗) -> rim 边光(screen 随状态变色)
@@ -8993,6 +8989,7 @@ function loadModel(cb){
       });
       try{ applySkin(); }catch(e){ console.warn('skin pass',e); }
       try{ buildColliders(R.model); }catch(e){ console.warn('colliders',e); }
+      try{ buildCharMats(); }catch(e){ console.warn('charmats',e); }
       cb(true);
     }, function(err){ console.warn('GLB parse failed',err); cb(false); });
   }catch(e){ console.warn('GLB load error',e); cb(false); }
@@ -9063,7 +9060,120 @@ function applyStageLight(){
   R.lights.amb.intensity=dark?0.06:0.68;
   R.lights.hemi.intensity=dark?0.04:0.5;
   R.scene.fog.density=dark?0.05:0.021;
+  /* SKIN-1212o：灯态 → 角色保底（熄灯角色 8-12% 亮度，不随场景全暗丢失轮廓） */
+  try{ if(window.__R3LIGHT) window.__R3LIGHT.set(dark?'off':'keep'); }catch(e){}
 }
+
+/* ---------- SKIN-1212o：4B 三态角色光照状态机 ----------
+   角色 = 视觉锚点：材质克隆分离四角色（GLTF 共享材质陷阱），
+   emissive 目标值每帧插值（≈600ms 过渡，不瞬间切换）。
+   warm：暖色自微光 + 面部高度补光灯（主光方向下压到位）；
+   cold：冷色自微光 + 冷色局部补光（阴影对比增强，不加全屏滤镜）；
+   off ：自发光保底 ≈10% 亮度（8-12% 保护带），眼部 150ms 高光脉冲。 */
+var CKEYS=['ilya','marcus','ada','henry'];
+var CTGT={ warm:{hex:0xffc184,int:.15,li:.9,lhex:0xffc184},
+           cold:{hex:0xa8c8e8,int:.10,li:.4,lhex:0xa8c8e8},
+           off:{hex:0x1a1815,int:1,li:0} };
+var CURBASE='base', CLerp={}, EYEP={t:0,list:[]}, _cc={};
+function _c(h){ if(!_cc[h]) _cc[h]=new THREE.Color(h); return _cc[h]; }
+function buildCharMats(){
+  if(!R.model||R.chars) return;
+  R.chars={};
+  CKEYS.forEach(function(k){
+    var g={mats:[],eyes:[],light:null};
+    R.model.traverse(function(o){
+      if(!o.isMesh) return;
+      var nm=o.name||'';
+      if(nm.indexOf('figure_'+k+'_')!==0) return;
+      o.material=o.material.clone();
+      g.mats.push(o.material);
+      if(/_(eye|pupil)/.test(nm)) g.eyes.push(o.material);
+    });
+    if(!g.mats.length) return;
+    g.mats.forEach(function(m){
+      if(!m.emissive) m.emissive=new THREE.Color(0,0,0);
+      if(m.emissiveIntensity===undefined) m.emissiveIntensity=1;
+    });
+    var f=(typeof FIG!=='undefined'&&FIG[k])||null;
+    if(f){
+      var pl=new THREE.PointLight(0xffc184,0,3.4,2);
+      pl.position.set(f.x,1.55,f.z);
+      R.scene.add(pl); g.light=pl;
+    }
+    R.chars[k]=g;
+  });
+}
+function _applyTgt(key,tgt){
+  var g=R.chars[key]; if(!g) return;
+  CLerp[key]={hex:tgt.hex,int:tgt.int,li:tgt.li||0,lhex:tgt.lhex};
+}
+function setCharMode(k){
+  if(!R.chars) return;
+  if(k==='keep') return;                       /* 维持当前基态 */
+  CURBASE=(k==='silent'||k==='off')?'off':'base';
+  var base=(CURBASE==='off')?{hex:CTGT.off.hex,int:CTGT.off.int,li:0}:{hex:0x000000,int:1,li:0};
+  CKEYS.forEach(function(key){ if(R.chars[key]) _applyTgt(key,base); });
+}
+function pulseChar(mode,who){
+  if(!R.chars) return;
+  var keys=(who&&R.chars[who])?[who]:CKEYS.filter(function(k){return R.chars[k];});
+  if(!keys.length) return;
+  var tgt;
+  if(mode==='warm') tgt=CTGT.warm;
+  else if(mode==='cold') tgt=CTGT.cold;
+  else if(mode==='silence'||mode==='off'){
+    tgt=CTGT.off;
+    var eyes=[]; keys.forEach(function(key){ (R.chars[key].eyes||[]).forEach(function(m){ eyes.push(m); }); });
+    if(eyes.length){ EYEP.list=eyes; EYEP.t=.62; }   /* 150ms × 2 脉冲 */
+  } else return;
+  keys.forEach(function(key){ _applyTgt(key,tgt); });
+  setTimeout(function(){
+    var back=(CURBASE==='off')?{hex:CTGT.off.hex,int:CTGT.off.int,li:0}:{hex:0x000000,int:1,li:0};
+    keys.forEach(function(key){ _applyTgt(key,back); });
+  }, mode==='warm'?950:640);
+}
+function tickCharMats(dt){
+  if(!R.chars) return;
+  var k=Math.min(1,1-Math.pow(0.0025,dt));     /* ≈600ms 缓入缓出 */
+  CKEYS.forEach(function(key){
+    var t=CLerp[key], g=R.chars[key];
+    if(!t||!g) return;
+    g.mats.forEach(function(m){
+      if(!m.emissive) return;
+      m.emissive.lerp(_c(t.hex),k);
+      m.emissiveIntensity+=(t.int-m.emissiveIntensity)*k;
+    });
+    if(g.light){
+      g.light.intensity+=(t.li-g.light.intensity)*k;
+      if(t.lhex&&t.li>0.02) g.light.color.setHex(t.lhex);
+    }
+  });
+  if(EYEP.t>0){
+    EYEP.t-=dt;
+    var on=(EYEP.t%0.3)<0.15;
+    EYEP.list.forEach(function(m){
+      if(!m.emissive) return;
+      m.emissive.setHex(on?0xfff2d8:0x000000);
+      m.emissiveIntensity=on?0.9:0.01;
+    });
+    if(EYEP.t<=0) EYEP.list.forEach(function(m){
+      if(!m.emissive) return;
+      m.emissive.setHex(0x000000); m.emissiveIntensity=1;
+    });
+  }
+}
+window.__R3LIGHT={ set:setCharMode, pulse:pulseChar, ready:function(){return !!R.chars;},
+  inspect:function(){
+    if(!R.chars) return null;
+    var out={base:CURBASE,chars:{}};
+    CKEYS.forEach(function(key){
+      var g=R.chars[key]; if(!g||!g.mats.length) return;
+      var m=g.mats[0];
+      out.chars[key]={ emi:'#'+m.emissive.getHexString(), int:+m.emissiveIntensity.toFixed(3),
+        light:+(g.light?g.light.intensity.toFixed(3):0), eyes:g.eyes.length };
+    });
+    return out;
+  } };
 
 /* ---------- 行走 / 碰撞 ---------- */
 /* SKIN-1212k：物件级碰撞——玻璃柜/家具/书架/拦绳/角色都挡路，墙体由 walkable 房间拓扑负责 */
@@ -9155,6 +9265,8 @@ function loop(t){
   try{ if(window.SN&&window.SN.tick) window.SN.tick(dt,{x:R.pos.x,z:R.pos.z},moving); }catch(e){}
   /* SKIN-1212k：平面叙事的同一张地图作为 3D 小地图，圆点实时同步（每帧，代价仅一次字符串赋值） */
   try{ if(window.__updPlan3d) window.__updPlan3d(); }catch(e){}
+  /* SKIN-1212o：4B 角色光照状态机每帧插值（≈600ms 过渡） */
+  try{ tickCharMats(dt); }catch(e){}
   R.renderer.render(R.scene,R.camera);
   R.frame++;
   if(R.frame%180===0){
@@ -9845,6 +9957,8 @@ function setLight(k){
   try{ if(spriteLight && spriteLight.on()) spriteLight.transitionTo(k==='silent'?'off':k, 600); }catch(e){}
   /* SKIN-1212n：叙事层状态机灯态基线 */
   try{ if(window.__NARR_FX) window.__NARR_FX.light(k); }catch(e){}
+  /* SKIN-1212o：4B 3D 角色光照同步（熄灯保底 8-12% / 问询态回基线） */
+  try{ if(window.__R3LIGHT) window.__R3LIGHT.set(k); }catch(e){}
 }
 
 function showLine(who, txt){
@@ -9889,6 +10003,8 @@ function speak(who, mode, force){
   try{ if(spriteLight && spriteLight.on() && spriteLight.charKeyNow()===who) spriteLight.pulse(mode==='arrive'?'':(mode==='silence'?'off':mode)); }catch(e){}
   /* SKIN-1212n：三种问询光动作 */
   try{ if(window.__NARR_FX && mode!=='arrive') window.__NARR_FX.action(mode, who); }catch(e){}
+  /* SKIN-1212o：4B 3D 角色问询脉冲（暖=面部补光 / 冷=对比增强 / 熄灯=眼高光） */
+  try{ if(window.__R3LIGHT && mode!=='arrive') window.__R3LIGHT.pulse(mode, who); }catch(e){}
 }
 
 /* 距离检测：返回最近角色与距离 */
