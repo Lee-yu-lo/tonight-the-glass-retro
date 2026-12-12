@@ -1452,6 +1452,9 @@ body.r3-on #foot{display:none!important}  /* 「进度自动保存」在空间�
   flex-direction:column;gap:9px;align-items:flex-end;pointer-events:auto;
 }
 #sn-lights.on{display:flex}
+/* SKIN-1212p：3D 模式灯键常显——光选项是剧情选择，不要求先走到角色跟前；
+   无对应选项的键由 syncLightButtons 降为 .off 禁用态。 */
+body.r3-on #sn-lights{display:flex}
 .sn-light{
   min-width:58px;min-height:58px;padding:8px 13px;border-radius:29px;cursor:pointer;text-align:center;
   border:1px solid rgba(201,162,94,.4);background:rgba(17,13,8,.74);color:var(--ink2);
@@ -1864,7 +1867,7 @@ html.fx-l5 #sn-sub p,html.fx-l5 #sn-text,html.fx-l5 #sn-prompt{animation:none;op
 
 <!-- ===== ROAM3D 宿主层 ===== -->
 <div id="r3-host"></div>
-<div id="skin-tag" aria-hidden="true">SKIN · 1212o · 角色有光</div>
+<div id="skin-tag" aria-hidden="true">SKIN · 1212p · 选择归来</div>
 <div id="r3-bar"><span id="r3-room">画厅 · 玻璃</span><span class="sep">|</span><span class="hint">走近谁听见谁 · 站定等沉默 · 换光问话</span></div>
 <div id="r3-stick"><div id="r3-nub"></div></div>
 <div id="r3-movehint"><span class="mh-desk">WASD 行走<br>拖动环视<br>点击光点查看</span><span class="mh-touch">左下摇杆行走<br>拖动环视<br>点光点查看</span></div>
@@ -9507,31 +9510,62 @@ function buildAnchors(choices, curRoom){
       });
     }
   });
-  // 灯光类选项：映射到三键
+  // 灯光类选项：映射到三键（verdict 灯键无载体，全走下方锚圈）
   N.lightChoices={};
   others.forEach(function(o){
     if(o.c.m==='warm'||o.c.m==='cold'||o.c.m==='silent'){
       N.lightChoices[o.c.m]=o;
-    }else if(o.c.m==='verdict'){
-      N.lightChoices.verdict=o;
     }
   });
+  /* SKIN-1212p：verdict / 无灯键载体的选项 → 空间化为绕房间中心的锚圈。
+     中央对质「指认伊利亚/艾达/亨利/马库斯」在 3D 里= 走向对应方位表态，
+     否则四个指认选项无处落脚，玩家会在对质节点卡死。 */
+  var rest = others.filter(function(o){ return !N.lightChoices[o.c.m]; });
+  if(rest.length){
+    var info0 = window.__R3_ROOMS && window.__R3_ROOMS[curRoom];
+    if(info0){
+      var n = rest.length;
+      rest.forEach(function(o, j){
+        var ang = (j/n)*Math.PI*2 + Math.PI/4;
+        N.anchors.push({
+          room:curRoom, x:info0.x+Math.sin(ang)*2.2, z:info0.z+Math.cos(ang)*2.2,
+          type:'verdict', idx:o.i, choice:o.c,
+          label:(o.c.t||'选择').slice(0,9)
+        });
+      });
+    }
+  }
   syncLightButtons();
 }
 
 function syncLightButtons(){
-  /* SKIN-1212k：灯键合一——不再另建 #r3-lights（与 SN 的 #sn-lights 同位打架），
-     灯光类剧情选项由 SN 的灯键经 fireLight 驱动。 */
+  /* SKIN-1212p：灯键合一的补全——按当前节点是否真有该光态选项来点亮/禁用。
+     光选项是剧情选择，不该要求先走到角色跟前：3D 下灯键由 CSS 常显，
+     无对应选项的键降为半透明禁用态（与 .sn-light.off 的既有样式一致）。 */
+  try{
+    var le=document.getElementById('sn-lights');
+    if(!le) return;
+    var btns=le.querySelectorAll('.sn-light');
+    for(var i=0;i<btns.length;i++){
+      var k=btns[i].getAttribute('data-k');
+      var has=!!(N.lightChoices && N.lightChoices[k]);
+      btns[i].classList.toggle('off', !has);
+    }
+  }catch(e){}
 }
 
 /* ---------- 触发某个 choice ---------- */
 function fireChoice(idx){
   try{
-    var c = (typeof ACTS!=='undefined' && ACTS[idx]) || (window.__R3_ACTS&&window.__R3_ACTS[idx]);
+    var c = null;
+    if(typeof ACTS!=='undefined' && ACTS && ACTS[idx]) c = ACTS[idx];
+    /* SKIN-1212p：3D 模式下 2D 渲染链未跑、ACTS 为空——回退到 syncFromState
+       存进 S.out.choices 的同一份数据（锚点 idx 与 choices 下标同源）。 */
+    else if(typeof S!=='undefined' && S && S.out && S.out.cur===S.cur && S.out.choices && S.out.choices[idx]) c = S.out.choices[idx];
     if(!c) return false;
     // 走 3D 自己的路径：直接走原 pick()
-    if(typeof pick==='function'){ pick(c); }
-    return true;
+    if(typeof pick==='function'){ pick(c); return true; }
+    return false;
   }catch(e){ console.warn('fireChoice failed',e); return false; }
 }
 
@@ -9547,7 +9581,7 @@ function syncFromState(){
         try{ var _o=P['01'].render(S.v,1); S.out={cur:'01',blocks:_o.blocks,choices:_o.choices}; S.room='hall'; save(); }catch(e){}
       }
     }
-    if(!S.out && typeof P!=='undefined' && P[S.cur]){
+    if((!S.out || S.out.cur!==S.cur) && typeof P!=='undefined' && P[S.cur]){
       try{ var _o2=P[S.cur].render(S.v, S.visits[S.cur]||1); S.out={cur:S.cur,blocks:_o2.blocks,choices:_o2.choices}; }catch(e){}
     }
     if(!S||!S.out) return;
